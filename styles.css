@@ -1,0 +1,99 @@
+:root {
+  --bg: #f4f4f4;
+  --text: #1f1f1f;
+  --border: #b7b7b7;
+  --snake: #2f6f3e;
+  --food: #b62525;
+  --cell: #ffffff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+}
+
+.app {
+  max-width: 540px;
+  margin: 0 auto;
+  padding: 16px;
+  display: grid;
+  gap: 12px;
+}
+
+.hud {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.hud h1 {
+  margin: 0;
+  font-size: 1.4rem;
+}
+
+.hud p {
+  margin: 0;
+}
+
+.status {
+  min-height: 1.25rem;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(20, 1fr);
+  grid-template-rows: repeat(20, 1fr);
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+  width: min(100%, 500px);
+  aspect-ratio: 1;
+}
+
+.cell {
+  background: var(--cell);
+}
+
+.cell.snake {
+  background: var(--snake);
+}
+
+.cell.food {
+  background: var(--food);
+}
+
+.controls {
+  display: none;
+  gap: 8px;
+}
+
+.controls-row {
+  display: flex;
+  gap: 8px;
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+}
+
+button {
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  background: #fff;
+  color: inherit;
+  cursor: pointer;
+}
+
+@media (max-width: 768px) {
+  .controls {
+    display: grid;
+    justify-content: start;
+  }
+}
